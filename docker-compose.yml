@@ -1,0 +1,16 @@
+services:
+  wlk:
+    build: .
+    restart: unless-stopped
+    gpus: all
+    networks:
+      - caddy-edge
+    labels:
+      caddy: wlk.lab.quarterdozen.jp
+      caddy.reverse_proxy: "{{upstreams 8000}}"
+      caddy.tls.dns: "cloudflare {env.CLOUDFLARE_API_TOKEN}"
+
+networks:
+  # must already exist (create once with: docker network create caddy-edge)
+  caddy-edge:
+    external: true
